@@ -1,0 +1,67 @@
+# This repository holds code only. Data and results are never committed.
+
+# data / results formats
+*.csv
+*.tsv
+*.txt
+!requirements.txt
+*.npz
+*.npy
+*.jsonl
+*.json
+*.xlsx
+*.xls
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+*.mat
+*.dat
+*.lammpstrj
+*.dump
+*.data
+*.log
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.eps
+*.tif
+*.tiff
+*.docx
+*.zip
+*.gz
+*.tar
+
+# LAMMPS / MD setup files
+*.lmp
+*.in
+in.*
+*.restart
+*.xyz
+*.pdb
+
+# data and output folders
+data/
+outputs/
+output/
+results/
+cache/
+*_cache/
+pt_data/
+md_data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
