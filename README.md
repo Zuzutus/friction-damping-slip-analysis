@@ -119,7 +119,19 @@ The PT analysis scripts take the directory as `--pt-data DIR` or from the
 
 ## MD input format
 
-The MD trajectories are not part of this repository. The MD scripts read them
+The MD trajectories are not part of this repository; they are provided as
+Supporting Information of the article. Convert that workbook first:
+
+```
+python scripts/convert_si_dataset.py SI_WORKBOOK.xlsx --out MD_DATA_DIR
+```
+
+It writes `Graphene.npz` and `MoS2.npz` with F = 8 nN/Å × probe x position
+(the spring constant used for the article) and T = substrate displacement in
+nm, each trajectory oriented so that its median force is positive. These are
+the arrays the article's numbers were computed from.
+
+The MD scripts read them
 from the directory given by `--md-data DIR` or the `MD_DATA_DIR` environment
 variable. For each material name (default `Graphene` and `MoS2`; change with
 `--materials A,B`, ratio = B/A) provide **one** of:
@@ -162,6 +174,7 @@ python scripts/pt_gamma_recovery.py --pt-data PT_DATA_DIR
 python scripts/pt_as_critical.py   --pt-data PT_DATA_DIR
 python scripts/pt_multisite.py     --pt-data PT_DATA_DIR
 python scripts/pt_stick_phase.py   --pt-data PT_DATA_DIR
+python scripts/convert_si_dataset.py SI_WORKBOOK.xlsx --out MD_DATA_DIR
 python scripts/md_extract_gamma.py --md-data MD_DATA_DIR
 python scripts/md_controls.py      --md-data MD_DATA_DIR
 python scripts/md_pt_control.py                       # reads the split from outputs/
@@ -180,6 +193,8 @@ redistribute them without the consent of the authors of the MD simulations.
 
 The MD lateral-force trajectories of graphene and MoS2 are provided as Supporting
 Information of the article; they are not included in this repository.
+`scripts/convert_si_dataset.py` turns that workbook into the input of the MD
+scripts.
 
 The PT-Langevin data are not included either; they are regenerated exactly by
 `scripts/generate_pt_data.py`.
